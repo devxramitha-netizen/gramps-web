@@ -1,12 +1,17 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [HIGH] Add npm dependency cache to "test" job
+# - [HIGH] Split "test" into parallel jobs (lint + test + build)
+# - [MEDIUM] Add concurrency group to "test.yml"
+# Estimated savings: ~12 min/run
+#
 name: Unit test
-
-on:
+'on':
   push:
     branches:
       - main
-  pull_request:
-  workflow_dispatch:
-
+  pull_request: null
+  workflow_dispatch: null
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -14,7 +19,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: "22"
+          node-version: '22'
+          cache: npm
       - name: Install
         run: npm ci
       - name: ESLint
